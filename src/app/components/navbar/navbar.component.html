@@ -1,0 +1,74 @@
+<header class="rafishdar-topbar">
+  <button type="button" class="sidebar-toggle" (click)="toggleMenu()" [attr.aria-expanded]="menuExpanded" [attr.aria-label]="menuExpanded ? 'Ocultar barra lateral' : 'Mostrar barra lateral'" [matTooltip]="menuExpanded ? 'Ocultar barra lateral' : 'Mostrar barra lateral'" matTooltipPosition="below">
+    <mat-icon>{{ menuExpanded ? 'menu_open' : 'view_sidebar' }}</mat-icon>
+  </button>
+
+  <a routerLink="/" class="brand-lockup" (click)="cerrarMenu()" aria-label="Rafishdar, inicio">
+    <img src="/Imagenes/Logo.png" alt="Logo Rafishdar" class="brand-mark" (error)="logoFallback($event)">
+    <span class="brand-name">RAFISHDAR</span>
+    <span class="brand-divider"></span>
+    <span class="brand-caption">Gestión pesquera</span>
+  </a>
+
+  <div class="topbar-spacer"></div>
+
+  <div class="topbar-account">
+    <ng-container *ngIf="!authService.isLoggedIn(); else accountMenu">
+      <a routerLink="/login" class="topbar-login"><mat-icon>login</mat-icon><span>Iniciar sesión</span></a>
+    </ng-container>
+    <ng-template #accountMenu>
+      <button type="button" class="account-trigger" [matMenuTriggerFor]="userMenu" aria-label="Opciones de cuenta">
+        <span class="account-avatar">{{ authService.getUserEmail().charAt(0) | uppercase }}</span>
+        <span class="account-details">
+          <strong>{{ authService.getUserEmail() }}</strong>
+          <small>{{ authService.getAuthorities() }}</small>
+        </span>
+        <mat-icon class="account-chevron">expand_more</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu" class="rafishdar-user-menu">
+        <button mat-menu-item routerLink="/perfil"><mat-icon>key</mat-icon><span>Cambiar contraseña</span></button>
+        <button mat-menu-item (click)="cerrarSesion()"><mat-icon>logout</mat-icon><span>Cerrar sesión</span></button>
+      </mat-menu>
+    </ng-template>
+  </div>
+</header>
+
+<div class="nav-backdrop" *ngIf="mobileView && menuExpanded" (click)="toggleMenu()"></div>
+<aside class="vertical-sidebar" [class.expanded]="menuExpanded" [class.collapsed]="!menuExpanded" aria-label="Navegación principal">
+  <div class="sidebar-section-label">MENÚ PRINCIPAL</div>
+  <nav class="sidebar-nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenu()" class="nav-item" matTooltip="Inicio" [matTooltipDisabled]="menuExpanded || mobileView">
+      <mat-icon>home</mat-icon><span>Inicio</span>
+    </a>
+    <ng-container *ngIf="authService.isLoggedIn()">
+      <a routerLink="/dashboard" routerLinkActive="active" (click)="cerrarMenu()" class="nav-item" matTooltip="Panel de control" [matTooltipDisabled]="menuExpanded || mobileView">
+        <mat-icon>space_dashboard</mat-icon><span>Panel de control</span>
+      </a>
+      <a routerLink="/chatbot" routerLinkActive="active" (click)="cerrarMenu()" class="nav-item" matTooltip="Asistente RafiBot" [matTooltipDisabled]="menuExpanded || mobileView">
+        <mat-icon>smart_toy</mat-icon><span>Asistente IA</span>
+      </a>
+      <div class="sidebar-section-label nav-section-gap" *ngIf="authService.hasAuthority('PESCADOR') || authService.hasAuthority('ADMIN')">OPERACIONES</div>
+      <a *ngIf="authService.hasAuthority('PESCADOR') || authService.hasAuthority('ADMIN')" routerLink="/faenas" routerLinkActive="active" (click)="cerrarMenu()" class="nav-item" matTooltip="Faenas" [matTooltipDisabled]="menuExpanded || mobileView">
+        <mat-icon>sailing</mat-icon><span>Faenas</span>
+      </a>
+      <a *ngIf="authService.hasAuthority('PESCADOR') || authService.hasAuthority('ADMIN')" routerLink="/embarcaciones" routerLinkActive="active" (click)="cerrarMenu()" class="nav-item" matTooltip="Embarcaciones" [matTooltipDisabled]="menuExpanded || mobileView">
+        <mat-icon>directions_boat</mat-icon><span>Embarcaciones</span>
+      </a>
+      <a *ngIf="authService.hasAuthority('PESCADOR') || authService.hasAuthority('ADMIN')" routerLink="/zonas-pesca" routerLinkActive="active" (click)="cerrarMenu()" class="nav-item" matTooltip="Zonas de pesca" [matTooltipDisabled]="menuExpanded || mobileView">
+        <mat-icon>map</mat-icon><span>Zonas de pesca</span>
+      </a>
+      <a *ngIf="authService.hasAuthority('PESCADOR') || authService.hasAuthority('ADMIN')" routerLink="/normativa" routerLinkActive="active" (click)="cerrarMenu()" class="nav-item" matTooltip="Normativa" [matTooltipDisabled]="menuExpanded || mobileView">
+        <mat-icon>rule</mat-icon><span>Vedas y cuotas</span>
+      </a>
+      <div class="sidebar-section-label nav-section-gap" *ngIf="authService.hasAuthority('ADMIN')">ADMINISTRACIÓN</div>
+      <a *ngIf="authService.hasAuthority('ADMIN')" routerLink="/admin/usuarios" routerLinkActive="active" (click)="cerrarMenu()" class="nav-item" matTooltip="Usuarios" [matTooltipDisabled]="menuExpanded || mobileView">
+        <mat-icon>group</mat-icon><span>Usuarios</span>
+      </a>
+    </ng-container>
+  </nav>
+  <div class="sidebar-bottom" *ngIf="menuExpanded">
+    <div class="sidebar-bottom-mark"><mat-icon>waves</mat-icon></div>
+    <p>Operaciones responsables, información clara.</p>
+    <small>Rafishdar · UPC</small>
+  </div>
+</aside>

@@ -1,0 +1,29 @@
+:host { display:block; }
+.footer { width:100%; background:var(--rafishdar-gold); color:#263a43; padding:2.1rem clamp(1rem,3vw,2.4rem) 1.6rem; border-top:1px solid rgba(30,54,63,.14); }
+.footer-inner { max-width:1480px; margin:0 auto; display:grid; grid-template-columns:minmax(220px,1.25fr) repeat(3,minmax(180px,1fr)); gap:2rem; }
+.footer-brand-block, .footer-column { min-width:0; }
+.footer-brand { display:inline-flex; align-items:center; gap:.65rem; text-decoration:none; color:inherit; font-weight:800; letter-spacing:.12em; }
+.footer-logo { width:42px; height:42px; object-fit:contain; }
+.footer-description { max-width:260px; margin:.8rem 0 1.1rem; color:#41535b; font-size:.86rem; line-height:1.6; }
+.footer-brand-block small { color:#5c686d; font-size:.74rem; }
+.footer-column h4 { font-size:.86rem; font-weight:750; margin:0 0 .8rem; letter-spacing:.015em; }
+.footer-column p, .footer-column a, .footer-contact-note { display:block; font-size:.82rem; line-height:1.7; color:#3c5059; }
+.footer-column a { text-decoration:none; width:fit-content; margin:.3rem 0; transition:color .15s,opacity .15s; }
+.footer-column a:hover { color:#142f3b; text-decoration:underline; }
+.footer-contact-note { margin-top:.25rem; color:#5c686d; }
+.social-row { display:flex; align-items:center; gap:.65rem; margin-top:.9rem; }
+.social-row a { width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(29,56,66,.24); border-radius:50%; color:#29434d; margin:0; transition:background .15s,color .15s,transform .15s; }
+.social-row a:hover { background:#29434d; color:#fff; transform:translateY(-1px); text-decoration:none; }
+.social-row svg { width:18px; height:18px; fill:currentColor; }
+@media(max-width:1000px){ .footer-inner{grid-template-columns:repeat(2,minmax(200px,1fr));gap:1.5rem;} }
+@media(max-width:560px){ .footer{padding:1.5rem 1rem;} .footer-inner{grid-template-columns:1fr;gap:1.35rem;} .footer-brand-block{padding-bottom:.3rem;} }
+.footer { background: #dcebe4; color: #304a4d; border-top-color: #d2e2dc; }
+.footer-description, .footer-column p, .footer-column a, .footer-contact-note { color: #4d6466; }
+.footer-column a:hover { color: #234a50; }
+.social-row a { border-color: #c0d4cc; color: #436e67; }
+.social-row a:hover { background: #426d65; color: #fff; }
+
+
+
+
+.footer-column a[href^="/Documentos/"] { margin:.25rem 0; }

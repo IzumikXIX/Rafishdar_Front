@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-=======
-/* You can add global styles to this file, and also import other style files */
->>>>>>> 0ab4409ee17cee09853bf5c60103e5b22bb77d70
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -244,4 +240,4 @@ body { background: #f4f8f7; color: #2e4146; }
 .mdc-snackbar__label {
   font-size: 0.86rem !important;
   font-weight: 500 !important;
-}
+  } 

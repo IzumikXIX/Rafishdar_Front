@@ -43,12 +43,15 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit(): void {
     const ahora = new Date();
-    const hace30 = new Date();
+    const manana = new Date(ahora);
+    manana.setDate(ahora.getDate() + 1);
+    const hace30 = new Date(ahora);
     hace30.setDate(ahora.getDate() - 30);
+
     this.fechaInicio = this.dateOnly(hace30);
-    this.fechaFin = this.dateOnly(ahora);
+    this.fechaFin = this.dateOnly(manana);
     const inicio = this.localDateTime(hace30);
-    const fin = this.localDateTime(ahora);
+    const fin = this.localDateTime(manana);
     const userId = this.authService.getUserId();
 
     this.zonaService.listar().subscribe({

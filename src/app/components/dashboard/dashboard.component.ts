@@ -43,15 +43,16 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit(): void {
     const ahora = new Date();
-    const manana = new Date(ahora);
-    manana.setDate(ahora.getDate() + 1);
-    const hace30 = new Date(ahora);
+    const hace30 = new Date();
     hace30.setDate(ahora.getDate() - 30);
 
+    // El campo "Hasta" siempre muestra la fecha actual de hoy
     this.fechaInicio = this.dateOnly(hace30);
-    this.fechaFin = this.dateOnly(manana);
-    const inicio = this.localDateTime(hace30);
-    const fin = this.localDateTime(manana);
+    this.fechaFin = this.dateOnly(ahora);
+
+    // Para las consultas de los últimos 30 días, cubrimos todo el día actual + margen UTC
+    const inicio = `${this.fechaInicio}T00:00:00`;
+    const fin = this.finDeDiaConMargenUTC(ahora);
     const userId = this.authService.getUserId();
 
     this.zonaService.listar().subscribe({
@@ -117,7 +118,8 @@ export class DashboardComponent implements OnInit {
   consultarVolumenEspecie(): void {
     if (!this.especieConsultaId || !this.fechaInicio || !this.fechaFin) return;
     const inicio = `${this.fechaInicio}T00:00:00`;
-    const fin = `${this.fechaFin}T23:59:59`;
+    const finDate = new Date(`${this.fechaFin}T23:59:59`);
+    const fin = this.finDeDiaConMargenUTC(finDate);
     if (inicio > fin) return;
     this.consultandoVolumenEspecie = true;
     this.analiticaService.volumenEspecieUsuario(this.authService.getUserId(), this.especieConsultaId, inicio, fin).subscribe({
@@ -143,4 +145,12 @@ export class DashboardComponent implements OnInit {
   nombreEmbarcacion(id: number): string { return `Embarcación #${id}`; }
   dateOnly(value: Date): string { return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}`; }
   localDateTime(value: Date): string { return `${this.dateOnly(value)}T${String(value.getHours()).padStart(2, '0')}:${String(value.getMinutes()).padStart(2, '0')}:${String(value.getSeconds()).padStart(2, '0')}`; }
+
+  private finDeDiaConMargenUTC(fechaLocal: Date): string {
+    const limite = new Date(fechaLocal);
+    limite.setHours(23, 59, 59, 0);
+    // Compensa la diferencia horaria entre Perú (UTC-5) y el servidor en Render (UTC)
+    limite.setHours(limite.getHours() + 6);
+    return this.localDateTime(limite);
+  }
 }
